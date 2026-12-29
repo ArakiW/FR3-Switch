@@ -1,0 +1,1529 @@
+================ OBJECT_3D_INSTANCE ================
+--- fr3\source\entity\gameplay\gp_misc.c ---
+  char unknown_0[0x10];
+  VIEWPOINT vp;
+  char unknown_50[0x20];
+  unsigned int visible : 1;
+  unsigned int unknown_70_1 : 31;
+--- modules5\3d\3dconstr.c ---
+  void *parent;
+  object_3d_id_number scene_id;
+  object_3d_id_number livery_id;
+  int unknown_c;
+  VIEWPOINT vp;
+  int unknown_50[4];
+  VECTOR scale;
+  unsigned int visible : 1;
+  unsigned int unknown_70_1 : 1;
+  unsigned int lit : 1;
+  unsigned int unknown_70_3 : 1;
+  unsigned int translucent : 1;
+  unsigned int unknown_70_5 : 4;
+  unsigned int shadowed : 1;
+  unsigned int shadow_texture : 6;
+  unsigned int translucency : 8;
+  unsigned int number_of_keyframes : 8;
+  void *light;
+  void *sub_objects;
+  int unknown_7c;
+  int unknown_80;
+  float *keyframes;
+  TEXTURE_TRANSFORM *texture_transforms;
+  int unknown_8c;
+--- modules5\3d\3djoint.c ---
+  void *parent;
+  object_3d_id_number scene_id;
+  char unknown_8[0x80];
+  VIEWPOINT *joint_matrices;
+--- modules5\3d\3dobjid.c ---
+  void *parent;
+  object_3d_id_number scene_id;
+  OBJECT_3D_ID_BITS livery_id;
+  char unknown_c[0x70];
+  OBJECT_TEXTURES *textures;
+  OBJECT_TEXTURES *translucent_textures;
+--- modules5\3d\3dobjvis.c ---
+  int unknown_0;
+  int id;
+  char unknown_8[8];
+  VIEWPOINT vp;
+  VECTOR view_position;
+--- modules5\3d\3dsubobj.c ---
+  void *parent;
+  object_3d_id_number scene_id;
+  char unknown_8[0x70];
+  char *sub_objects;
+--- modules5\3d\pc\3dobjbuf.c ---
+  int unknown_0;
+  int id;
+  int unknown_8;
+  float distance;
+  VIEWPOINT vp;
+  VECTOR view_position;
+  char unknown_60[0x10];
+  unsigned int unknown_70_0 : 1;
+  unsigned int inside_out : 1;
+  unsigned int data_74_valid : 1;
+  unsigned int unknown_70_3 : 1;
+  unsigned int transparent : 1;
+  unsigned int billboard : 1;
+  unsigned int unknown_70_6 : 10;
+  unsigned int transparency : 8;
+  unsigned int unknown_70_24 : 8;
+  int data_74;
+--- modules5\3d\pc\3dr_ffp1.c ---
+  char unknown_0[0x50];
+  int id;
+--- modules5\3d\pc\3dr_ffp2.c ---
+  char unknown_0[0x50];
+  int id;
+--- modules5\3d\pc\3dr_vps1.c ---
+  char unknown_0[0x50];
+  int id;
+--- modules5\3d\pc\3dr_vps2.c ---
+  char unknown_0[0x50];
+  int id;
+--- unnamed\3ddraw.c ---
+  void *parent;
+  object_3d_id_number scene_id;
+  object_3d_id_number livery_id;
+  int unknown_c;
+  VIEWPOINT vp;
+  VECTOR view_position;
+  VECTOR scale;
+  unsigned int visible : 1;
+  unsigned int inside_out : 1;
+  unsigned int lit : 1;
+  unsigned int environment_lit : 1;
+  unsigned int translucent : 1;
+  unsigned int billboard : 1;
+  unsigned int fades : 1;
+  unsigned int unknown_70_7 : 1;
+  unsigned int unknown_70_8 : 1;
+  unsigned int fixed_approximation : 1;
+  unsigned int approximation : 6;
+  unsigned int translucency : 8;
+  unsigned int unknown_70_24 : 8;
+  void *light;
+  char *sub_objects;
+--- unnamed\debugdrw.c ---
+  char unknown_00[0x10];
+  float orientation[3][4];
+  VECTOR position;
+  char unknown_50[0x10];
+  float scale_x;
+  float scale_y;
+  float scale_z;
+  float unknown_6c;
+  unsigned int unknown_flags : 4;
+  unsigned int transparent : 1;
+  unsigned int unknown_flags_5 : 11;
+  unsigned int alpha : 8;
+  unsigned int unknown_flags_24 : 8;
+--- unnamed\ui_carob.c ---
+  OBJECT_3D_SUB_INSTANCE *parent;
+  object_3d_id_number scene_id;
+================ CAR_MODEL ================
+--- fr3\source\app3d\wheeleff.c ---
+  char data_0[2];
+  unsigned char particles_enabled;
+  char data_3[9];
+  ENTITY *en;
+  char data_10[0x1c];
+  CAR_MODEL_PHYSICS *physics;
+  char data_30[0x6c];
+  MODEL_WHEEL *wheels;
+--- fr3\source\controls\controls.c ---
+  CAR_PHYSICS *physics;
+  unsigned char unknown_4_0 : 1;
+  unsigned char steer_left : 1;
+  unsigned char steer_right : 1;
+  unsigned char accelerate : 1;
+  unsigned char brake : 1;
+  unsigned char hand_brake : 1;
+  unsigned char clutch : 1;
+  unsigned char gear_up : 1;
+  unsigned char gear_down : 1;
+  unsigned char unknown_5_1 : 1;
+  unsigned char boost_start : 1;
+  unsigned char boost : 1;
+  char unknown_6[0xc];
+  signed char clutch_disabled;
+  char unknown_13;
+  float digital_accelerator_max;
+  float digital_brake_max;
+  float combined_accelerator_brake_position;
+  float digital_accelerator_position;
+  float digital_brake_position;
+  char unknown_28[0x18];
+  float raw_steering_position;
+  float steering_position;
+  char unknown_48[0x6c];
+  float gear_change_timer;
+--- fr3\source\entity\gameplay\gp_misc.c ---
+  void *cube;
+  char unknown_4[0x40];
+  int data_44;
+  char unknown_48[8];
+  int gear;
+--- fr3\source\entity\gameplay\gamemode\racing.c ---
+  char unknown_0[0x74];
+  float boost_power;
+--- fr3\source\entity\gameplay\gamemode\relay.c ---
+  char *cube;
+  char unknown_4[0x40];
+  int data_44;
+  char unknown_48[0x2c];
+  float boost_power;
+--- fr3\source\entity\mobile\vehicle\car\car.c ---
+  signed char state_index;
+  char data_1;
+  unsigned char engine_running;
+  char data_3[0x99];
+  CAR_WHEEL *wheels;
+--- fr3\source\entity\mobile\vehicle\car\cr_creat.c ---
+  char data_0[0x2c];
+  CAR_MODEL_BODY *body;
+--- fr3\source\entity\people\driver\ai\behave\bh_highl.c ---
+  PHYSICS *physics;
+  char unknown_4[0x8c];
+  float flywheel_angle;
+--- fr3\source\entity\people\driver\ai\behave\bh_prcv.c ---
+  char unknown_0[0x168];
+  float downforce;
+  char unknown_16c[0x28];
+  CAR_BODY *body;
+--- fr3\source\model\model.c ---
+  CAR_PHYSICS *physics;
+  int inputs;
+  int simulation_mode;
+  unsigned char accelerator_and_brake_reversed;
+  unsigned char quantized_accelerator_position;
+  unsigned char quantized_brake_position;
+  unsigned char quantized_hand_brake_position;
+  unsigned char quantized_clutch_position;
+  signed char gear;
+  signed char clutch_disabled;
+  signed char quantized_steering_position;
+  float digital_accelerator_max;
+  float digital_brake_max;
+  float combined_accelerator_brake_position;
+  float digital_accelerator_position;
+  float digital_brake_position;
+  float seperate_accelerator_position;
+  float seperate_brake_position;
+  float accelerator_position;
+  float brake_position;
+  float hand_brake_position;
+  float clutch_position;
+  float raw_steering_position;
+  float steering_position;
+  float steering_return;
+  float steering_max;
+  int super_start_type;
+  float reset_timer;
+  float turbo_rpm;
+  float delta_turbo_pressure;
+  float turbo_pressure;
+  float fuel_pipe;
+  float fuel_flow;
+  float air_flow;
+  float mixture;
+  float nitro;
+  float multiplayer_catchup;
+  float super_start_strength;
+  float super_start_timer;
+  float last_flywheel_rpm;
+  float flywheel_power;
+  float flywheel_rpm;
+  float flywheel_angle;
+  float engine_load;
+  float clutch_resistance;
+  float clutch_power;
+  float clutch_rpm;
+  float gearbox_resistance;
+  float gearbox_power;
+  float gearbox_rpm;
+  float gearbox_current_gearing;
+  float gear_change_timer;
+  float brake_resistance;
+  float braking_force[NUM_WHEELS];
+  float wheel_heading;
+  float wheel_resistance;
+  float wheel_torque[NUM_WHEELS];
+  float speed;
+  float slip_streaming_effect;
+  VECTOR drag_vector;
+  unsigned char ignition;
+  unsigned char slide : 1;
+  unsigned char slide_fast : 1;
+  unsigned char anti_wheelspin : 1;
+  unsigned char anti_wheelskid : 1;
+  float feedback_force;
+  void *object_fader;
+  struct
+  {
+  unsigned char flags : 4;
+  } unknown_108;
+  VECTOR unknown_10c[4];
+  float performance_tuning_values[3];
+  float average_speed;
+  int average_speed_count;
+--- fr3\source\race\race.c ---
+  char unknown_0[0x50];
+  int super_start_type;
+--- unnamed\cr_ai.c ---
+  char data_0[0x14];
+  float one_over_mass;
+  char data_18[0x84];
+  CAR_WHEEL *wheels;
+--- unnamed\modeldbg.c ---
+  MODEL_PHYSICS *physics;
+  int inputs;
+  int simulation_mode;
+  unsigned char accelerator_and_brake_reversed;
+  unsigned char quantized_accelerator_position;
+  unsigned char quantized_brake_position;
+  unsigned char quantized_hand_brake_position;
+  unsigned char quantized_clutch_position;
+  signed char gear;
+  signed char clutch_disabled;
+  signed char quantized_steering_position;
+  int digital_accelerator_max;
+  int digital_brake_max;
+  int combined_accelerator_brake_position;
+  int digital_accelerator_position;
+  int digital_brake_position;
+  float seperate_accelerator_position;
+  float seperate_brake_position;
+  float accelerator_position;
+  float brake_position;
+  float hand_brake_position;
+  float clutch_position;
+  float raw_steering_position;
+  float steering_position;
+  float steering_return;
+  float steering_max;
+  int unknown_50;
+  float reset_timer;
+  float turbo_rpm;
+  float delta_turbo_pressure;
+  float turbo_pressure;
+  float fuel_pipe;
+  float fuel_flow;
+  float air_flow;
+  float mixture;
+  float nitro;
+  float multiplayer_catchup;
+  int unknown_7c[2];
+  float last_flywheel_rpm;
+  float flywheel_power;
+  float flywheel_rpm;
+  float flywheel_angle;
+  float engine_load;
+  float clutch_resistance;
+  float clutch_power;
+  float clutch_rpm;
+  float gearbox_resistance;
+  float gearbox_power;
+  float gearbox_rpm;
+  float gearbox_current_gearing;
+  float gear_change_timer;
+  float brake_resistance;
+  float brake_force[4];
+  float wheel_heading;
+  float wheel_resistance;
+  float wheel_torque[4];
+  float speed;
+  float slip_streaming_effect;
+  float drag_vector[4];
+  unsigned char ignition;
+  float feedback_force;
+  void *object_fader;
+  struct
+  {
+  unsigned char flags : 4;
+  } unknown_108;
+  MODEL_UNKNOWN unknown_10c[4];
+  float performance_tuning_values[3];
+  int unknown_158[2];
+================ OBJECT_3D_GEOMETRY ================
+--- modules5\3d\3dconstr.c ---
+  char unknown_0[0x28];
+  unsigned short number_of_surfaces;
+  unsigned short *indices;
+  OBJECT_3D_SURFACE *surfaces;
+  float *points;
+  unsigned short number_of_translucent_surfaces;
+  unsigned short *translucent_indices;
+  OBJECT_3D_SURFACE *translucent_surfaces;
+--- modules5\3d\3dobjid.c ---
+  char unknown_0[0x10];
+  OBJECT_3D_BOUNDS bounds;
+  unsigned short number_of_surfaces;
+  unsigned short *indices;
+  OBJECT_3D_SURFACE *surfaces;
+  float *points;
+  unsigned short number_of_translucent_surfaces;
+  unsigned short *translucent_indices;
+  OBJECT_3D_SURFACE *translucent_surfaces;
+  char unknown_44[0x14];
+--- modules5\3d\3dobjvis.c ---
+  char unknown_0[0xc];
+  float radius;
+  OBJECT_3D_BOUNDS bounds;
+--- modules5\3d\3dsubobj.c ---
+  char unknown_0[0x10];
+  OBJECT_3D_BOUNDS bounds;
+--- modules5\3d\pc\3dobjvb.c ---
+  char unknown_0[0x28];
+  OBJECT_3D_SURFACES opaque;
+  OBJECT_3D_SURFACES translucent;
+  struct D3D_BUFFER *vertex_buffer;
+  struct D3D_BUFFER *index_buffer;
+  float x_offset;
+  float z_offset;
+--- modules5\3d\pc\3dr_ffp1.c ---
+  char unknown_0[0x28];
+  OBJECT_3D_SURFACES opaque;
+  OBJECT_3D_SURFACES translucent;
+--- modules5\3d\pc\3dr_ffp2.c ---
+  char unknown_0[0x28];
+  OBJECT_3D_SURFACES opaque;
+  OBJECT_3D_SURFACES translucent;
+--- modules5\3d\pc\3dr_vps1.c ---
+  char unknown_0[0x28];
+  OBJECT_3D_SURFACES opaque;
+  OBJECT_3D_SURFACES translucent;
+--- modules5\3d\pc\3dr_vps2.c ---
+  char unknown_0[0x28];
+  OBJECT_3D_SURFACES opaque;
+  OBJECT_3D_SURFACES translucent;
+--- modules5\3d\pc\3dshadow.c ---
+  char unknown_0[0x28];
+  unsigned short number_of_surfaces;
+  char unknown_2a[6];
+  OBJECT_3D_SURFACE *surfaces;
+  int unknown_34;
+  unsigned short number_of_translucent_surfaces;
+  char unknown_3a[6];
+  OBJECT_3D_SURFACE *translucent_surfaces;
+  int unknown_44;
+  D3D_BUFFER *vertices;
+  D3D_BUFFER *indices;
+--- modules5\track\trackele.c ---
+  char unknown_0[0x2a];
+  unsigned char flags;
+--- modules5\track\trackqd.c ---
+  char data_0[0x28];
+  unsigned short number_of_surfaces;
+  unsigned short *indices;
+  OBJECT_3D_SURFACE *surfaces;
+  float *points;
+--- unnamed\3ddraw.c ---
+  char unknown_0[0x28];
+  unsigned short number_of_surfaces;
+  unsigned char lit : 1;
+  unsigned char unknown_2a_1 : 7;
+  unsigned short *indices;
+  OBJECT_3D_SURFACE *surfaces;
+  float *points;
+  unsigned short number_of_translucent_surfaces;
+================ OBJECT_3D_DATABASE ================
+--- modules5\3d\3dconstr.c ---
+  char unknown_0[0x24];
+  SCENE_CAMERA *cameras;
+  COVERAGE_MESH *coverage_meshes;
+  char unknown_2c[0x74];
+  char **camera_names;
+--- modules5\3d\3dobjid.c ---
+  int loaded;
+  int id;
+  char unknown_8[0x14];
+  OBJECT_3D_SCENE *scenes;
+  OBJECT_3D_GEOMETRY *geometries;
+  char unknown_24[0x54];
+  unsigned int number_of_geometries;
+  char unknown_7c[0xc];
+  char *information;
+  char **scene_names;
+  char **sub_object_names;
+  char **livery_names;
+  char **texture_transform_names;
+  char **scene_link_type_names;
+  char **camera_names;
+  char **light_names;
+  char **boundary_type_names;
+  char **joint_names;
+  char **locator_names;
+  char **skeletal_animation_names;
+  int unknown_b8;
+  int number_of_scene_names;
+  int number_of_sub_object_names;
+  int number_of_livery_names;
+  int number_of_texture_transform_names;
+  int number_of_scene_link_type_names;
+  int number_of_camera_names;
+  int number_of_light_names;
+  int number_of_boundary_type_names;
+  int number_of_joint_names;
+  int number_of_locator_names;
+  int number_of_skeletal_animation_names;
+  int unknown_e8;
+  int number_of_palettes;
+  int number_of_textures;
+  int unknown_f4;
+  TEXTURE **textures;
+  int unknown_fc;
+  TEXTURE_INFORMATION *texture_information;
+  void *palettes;
+  char **texture_names;
+  TEXTURE_NAME_HASH *texture_name_hashes;
+  TEXTURE_NAME_HASH **texture_hash_table;
+  int unknown_114;
+--- modules5\3d\pc\3dgeobuf.c ---
+  char unknown_0[0xf8];
+  TEXTURE **textures;
+--- modules5\3d\pc\3dobject.c ---
+  int loaded;
+  OBJECT_3D_ID id;
+  char unknown_8[0x68];
+  unsigned int unknown_70 : 24;
+  unsigned int number_of_texture_transforms : 8;
+  char unknown_74[0x10];
+  OBJECT_3D_TEXTURE_TRANSFORM **texture_transforms;
+  VIEWPOINT *bones;
+--- modules5\3d\pc\3dobjtex.c ---
+  int loaded;
+  char unknown_4[0x1c];
+  OBJECT_3D_BUFFER *buffers;
+  char unknown_24[0x54];
+  int number_of_buffers;
+  char unknown_7c[0x70];
+  int number_of_palettes;
+  int number_of_textures;
+  int unknown_f4;
+  TEXTURE **textures;
+  int unknown_fc;
+  TEXTURE_INFORMATION *texture_information;
+  RGB_COLOUR **palettes;
+  char **texture_names;
+  TEXTURE_NAME_HASH *texture_name_hashes;
+  TEXTURE_NAME_HASH **texture_hash_table;
+  int unknown_114;
+--- modules5\3d\pc\3dobjvb.c ---
+  char unknown_0[0x20];
+  OBJECT_3D_GEOMETRY *geometry;
+  char unknown_24[0x54];
+  int number_of_geometry;
+--- modules5\3d\pc\3dr_ffp1.c ---
+  char unknown_0[0x70];
+  unsigned char unknown_70 : 6;
+  unsigned char has_opaque_surfaces : 1;
+  unsigned char mirrored : 1;
+  char unknown_71[0x87];
+  TEXTURE **textures;
+--- modules5\3d\pc\3dr_ffp2.c ---
+  char unknown_0[0x70];
+  unsigned char unknown_70 : 6;
+  unsigned char has_opaque_surfaces : 1;
+  unsigned char mirrored : 1;
+  char unknown_71[0x87];
+  TEXTURE **textures;
+--- modules5\3d\pc\3dr_vps1.c ---
+  char unknown_0[0x70];
+  unsigned char unknown_70 : 6;
+  unsigned char has_opaque_surfaces : 1;
+  unsigned char mirrored : 1;
+  char unknown_71[0x87];
+  TEXTURE **textures;
+--- modules5\3d\pc\3dr_vps2.c ---
+  char unknown_0[0x70];
+  unsigned char unknown_70 : 6;
+  unsigned char has_opaque_surfaces : 1;
+  unsigned char mirrored : 1;
+  char unknown_71[0x87];
+  TEXTURE **textures;
+--- modules5\3d\pc\3dshadow.c ---
+  char unknown_0[0xf8];
+  TEXTURE **textures;
+================ TRACK_LENGTH_DATA ================
+--- fr3\source\entity\gameplay\gamemode\drafting.c ---
+  char unknown_0[0x48];
+  float length;
+--- fr3\source\entity\gameplay\gamemode\duel.c ---
+  char unknown_0[0x48];
+  float length;
+  float one_over_length;
+--- fr3\source\entity\gameplay\gamemode\overtake.c ---
+  char unknown_0[0x4c];
+  float data_4c;
+--- fr3\source\entity\mobile\camera\camera.c ---
+  char unknown_0[0x48];
+  float length;
+--- fr3\source\entity\mobile\vehicle\car\cr_creat.c ---
+  char data_0[0x48];
+  float length;
+--- fr3\source\entity\people\driver\ai\behave\bh_race.c ---
+  char unknown_0[0x48];
+  float length;
+  float one_over_length;
+--- fr3\source\model\model.c ---
+  char unknown_0[0x28];
+  float *widths;
+  char unknown_2c[0x1c];
+  float length;
+--- unnamed\ca_cover.c ---
+  char unknown[0x48];
+  float length;
+--- unnamed\cr_ai.c ---
+  char data_0[0x48];
+  float length;
+--- unnamed\ob_updt.c ---
+  char data_0[0x48];
+  float length;
+================ TEXTURE ================
+--- include\obj3d.h ---
+  char unknown_0[11];
+  unsigned char field_b_0 : 1;
+  unsigned char field_b_1 : 1;
+  unsigned char field_b_2 : 1;
+  unsigned char field_b_3 : 2;
+  unsigned char field_b_5 : 2;
+  unsigned char field_b_7 : 1;
+--- modules5\3d\pc\3dobject.c ---
+  int format;
+  unsigned short width;
+  unsigned short height;
+--- modules5\3d\pc\3dobjtex.c ---
+  int format;
+  unsigned short width;
+  unsigned short height;
+  short unknown_8;
+  unsigned short locked : 1;
+  unsigned short unknown_a_1 : 8;
+  unsigned short unknown_a_9 : 1;
+  unsigned short unknown_a_10 : 1;
+  unsigned short unknown_a_11 : 1;
+  unsigned short unknown_a_12 : 1;
+  unsigned short unknown_a_13 : 1;
+  unsigned short mipmapped : 1;
+  unsigned short unknown_a_15 : 1;
+  char unknown_c[0x28];
+  int unknown_34;
+  int pitch;
+  unsigned char *pixels;
+--- modules5\3d\pc\3dshadow.c ---
+  int format;
+  unsigned short width;
+  unsigned short height;
+  char unknown_8[0x14];
+  void *surface;
+--- modules5\3d\pc\effwrap.c ---
+  char unknown_0[0x1c];
+  D3D_TEXTURE *texture;
+--- modules5\graphics\textlist.c ---
+  int unknown_0[4];
+  void *palette;
+--- modules5\graphics\pc\d3dstate.c ---
+  char unknown_0[11];
+  unsigned char unknown_b_0 : 3;
+  unsigned char u_clamped : 1;
+  unsigned char v_clamped : 1;
+  unsigned char bilinear : 1;
+  unsigned char mipmapped : 1;
+  unsigned char cube_map : 1;
+  char unknown_c[0x10];
+  void *d3d_texture;
+  int unknown_20[2];
+  void *d3d_cube_texture;
+--- modules5\graphics\pc\d3dwrap.c ---
+  char pad_0[0x1c];
+  D3D_TEXTURE *texture;
+--- modules5\graphics\pc\textuser.c ---
+  int type;
+  unsigned short width;
+  unsigned short height;
+  unsigned short bits_per_pixel;
+  unsigned char flag_0:1;
+  unsigned char loaded:1;
+  unsigned char flag_2:1;
+  unsigned char flag_3:1;
+  unsigned char flag_4:1;
+  unsigned char flag_5:1;
+  unsigned char flag_6:1;
+  unsigned char has_alpha:1;
+  unsigned char flag_8:1;
+  unsigned char pad_b:7;
+  char pad_c[0x18 - 0xc];
+  RGB_COLOUR *palette;
+  void *texture;
+================ INSTANCE_3D ================
+--- fr3\source\app3d\wheeleff.c ---
+  char data_0[0x70];
+  unsigned char flags;
+  char data_71[3];
+  INSTANCE_LIGHT *light;
+--- fr3\source\entity\mobile\vehicle\car\car.c ---
+  int data_0;
+  object_3d_id_number scene_id;
+  char data_8[0x68];
+  unsigned int visible : 1;
+  unsigned int data_70_1 : 15;
+  unsigned int alpha : 8;
+  unsigned int data_70_24 : 8;
+--- fr3\source\entity\mobile\vehicle\car\cr_creat.c ---
+  int unknown_0;
+  object_3d_id_number scene_id;
+  int unknown_8[2];
+  VIEWPOINT vp;
+--- include\app3d.h ---
+  int unknown_0;
+  int id;
+  int unknown_8;
+  float unknown_c;
+  VIEWPOINT vp;
+  int unknown_50[2];
+  float distance;
+  int unknown_5c[5];
+  unsigned int visible : 1;
+  unsigned int unknown_70_1 : 1;
+  unsigned int lit : 1;
+  unsigned int unknown_70_3 : 1;
+  unsigned int translucent : 1;
+  unsigned int unknown_70_5 : 4;
+  unsigned int shadowed : 1;
+  unsigned int shadow_texture : 6;
+  unsigned int translucency : 8;
+  unsigned int unknown_70_24 : 8;
+  SCENE_LIGHT *light;
+--- modules5\3d\pc\3dobjtex.c ---
+  char unknown_0[0x7c];
+  OBJECT_TEXTURES *textures;
+  OBJECT_TEXTURES *more_textures;
+--- modules5\3d\pc\3dshadow.c ---
+  int unknown_0;
+  int id;
+  int unknown_8[2];
+  VIEWPOINT vp;
+--- unnamed\ghost.c ---
+  int data_0;
+  object_3d_id_number scene_id;
+  char data_8[0x68];
+  unsigned int visible : 1;
+  unsigned int data_70_1 : 3;
+  unsigned int data_70_4 : 1;
+  unsigned int data_70_5 : 11;
+  unsigned int alpha : 8;
+  unsigned int data_70_24 : 8;
+================ TRACK_DATA ================
+--- fr3\source\entity\gameplay\gp_misc.c ---
+  char unknown_0[0x30];
+  float *vertex_curvature;
+  char unknown_34[0x14];
+  float vertex_spacing;
+  float track_unit;
+--- fr3\source\entity\gameplay\gamemode\relay.c ---
+  char unknown_0[0x30];
+  float *vertex_curvature;
+  char unknown_34[0x14];
+  float vertex_spacing;
+  float track_unit;
+--- fr3\source\entity\people\driver\ai\behave\bh_game.c ---
+  char data_0[0x28];
+  float *track_width;
+  float *racing_line_offset;
+  float *radius;
+  char data_34[0xc];
+  float vertex_spacing;
+  char data_44[0x4];
+  float length;
+  float one_over_length;
+  char data_50[0x44];
+  int number_of_vertices;
+--- fr3\source\entity\people\driver\ai\behave\bh_highl.c ---
+  char unknown_0[0x8];
+  VECTOR *tangents;
+  char unknown_c[0x1c];
+  float *widths;
+  float *racing_line_offsets;
+  float *radii;
+  char unknown_34[0x14];
+  float length;
+  float one_over_length;
+--- fr3\source\entity\people\driver\ai\behave\bh_prcv.c ---
+  char unknown_0[0x8];
+  VECTOR *tangents;
+  char unknown_c[0x18];
+  float *interpolants;
+  float *widths;
+  char unknown_2c[0x4];
+  float *radii;
+  float *cambers;
+  char unknown_38[0x8];
+  float vertex_distance;
+  char unknown_44[0x4];
+  float length;
+  float one_over_length;
+  char unknown_50[0x44];
+  int number_of_vertices;
+--- fr3\source\game\gf_main.c ---
+  char unknown_0[0x48];
+  float data_48;
+  char unknown_4c[0x48];
+  int data_94;
+--- unnamed\mo_updt.c ---
+  char unknown_0[0x48];
+  float vertex_spacing;
+================ OBJECT_3D_SCENE ================
+--- modules5\3d\3dconstr.c ---
+  object_3d_id_number geometry_id;
+  char unknown_4[6];
+  short total_number_of_sub_objects;
+  short number_of_texture_transforms;
+  char unknown_e;
+  unsigned char number_of_keyframes;
+  unsigned char number_of_cameras;
+  unsigned char number_of_approximations;
+  unsigned char number_of_lod_thresholds;
+  char unknown_13;
+  unsigned char number_of_named_approximations;
+  char unknown_15;
+  unsigned char number_of_named_sub_objects;
+  unsigned char number_of_lights : 6;
+  unsigned char unknown_17_6 : 1;
+  unsigned char no_hierarchy : 1;
+  unsigned char number_of_locators;
+  char unknown_19[0x13];
+  SCENE_CAMERA_INDEX *cameras;
+  char unknown_30[8];
+  SCENE_LIGHT_DATA *lights;
+  int unknown_3c;
+  SCENE_LOCATOR *locators;
+  int unknown_44;
+  float radius;
+  int unknown_4c;
+  float *lod_thresholds;
+  int unknown_54;
+  SUB_OBJECT_DATA *sub_objects;
+--- modules5\3d\3djoint.c ---
+  char unknown_0[0xc];
+  short number_of_joints;
+  char unknown_e[5];
+  unsigned char number_of_root_joints;
+  char unknown_14[0x28];
+  SCENE_3D_JOINT *joints;
+--- modules5\3d\3dobjid.c ---
+  object_3d_id_number geometry_id;
+  short shadow_geometry;
+  short collision_geometry;
+  short number_of_scene_links;
+  char unknown_a[4];
+  unsigned char number_of_texture_liveries;
+  unsigned char number_of_texture_transformations;
+  char unknown_10;
+  unsigned char number_of_approximations;
+  unsigned char number_of_lod_thresholds;
+  char unknown_13[4];
+  unsigned char unknown_17_0 : 6;
+  unsigned char has_boundary : 1;
+  unsigned char no_hierarchy : 1;
+  char unknown_18;
+  unsigned char number_of_locators;
+  int *texture_liveries;
+  void *texture_transformation_ids;
+  SCENE_BOUNDARY *boundary;
+  int unknown_28[2];
+  void *scene_links;
+  int unknown_34[4];
+  SCENE_LOCATOR *locators;
+  int unknown_48[4];
+  union
+  {
+  SUB_OBJECT_DATA *sub_objects;
+  object_3d_id_number *geometry_ids;
+  } hierarchy;
+--- modules5\3d\3dsubobj.c ---
+  object_3d_id_number geometry_id;
+  char unknown_4[0xd];
+  unsigned char number_of_approximations;
+  unsigned char number_of_lod_thresholds;
+  char unknown_13;
+  unsigned char number_of_named_approximations;
+  unsigned char number_of_sub_object_table_entries;
+  char unknown_16;
+  unsigned char unknown_17_0 : 7;
+  unsigned char no_hierarchy : 1;
+  char unknown_18[0x1c];
+  SUB_OBJECT_TABLE_ENTRY *sub_object_table;
+  char unknown_38[0x10];
+  float radius;
+  float maximum_approximation_distance;
+  float *lod_thresholds;
+  SUB_OBJECT_INDEX *sub_object_indices;
+  union
+  {
+  OBJECT_3D_SCENE_OBJECT *sub_objects;
+  object_3d_id_number *geometry_ids;
+  } hierarchy;
+--- modules5\track\trackele.c ---
+  int geometry;
+--- unnamed\3ddraw.c ---
+  object_3d_id_number geometry_id;
+  char unknown_4[0xd];
+  unsigned char number_of_approximations;
+  unsigned char number_of_lod_thresholds;
+  char unknown_13[4];
+  unsigned char unknown_17_0 : 7;
+  unsigned char no_hierarchy : 1;
+  char unknown_18[0x34];
+  float fade_distance;
+  char unknown_50[8];
+  union
+  {
+  SUB_OBJECT_DATA *sub_objects;
+  object_3d_id_number *geometry_ids;
+  } hierarchy;
+================ CAR_WHEEL ================
+--- fr3\source\entity\mobile\vehicle\car\car.c ---
+  char data_0[0x100];
+  CAR_TYRE *tyre;
+  char data_104[0x8];
+--- fr3\source\entity\mobile\vehicle\car\cr_creat.c ---
+  char data_0[0x100];
+  WHEEL_TYRE *tyre;
+  char data_104[0x8];
+--- fr3\source\entity\people\driver\ai\behave\bh_highl.c ---
+  VECTOR axle;
+  VECTOR unknown_10;
+  VECTOR forward;
+--- fr3\source\model\model.c ---
+  VECTOR axle;
+  VECTOR unknown_10;
+  VECTOR forward;
+  VECTOR unknown_30;
+  VECTOR position;
+  VECTOR contact_position;
+  VECTOR rolling_direction;
+  char unknown_70[0x28];
+  float ground_force;
+  char unknown_9c[0xc];
+  float load;
+  char unknown_ac[0x4];
+  float grip;
+  float nitro_grip;
+  float camber;
+  float world_camber;
+  float world_camber_sign;
+  float rpm;
+  float delta_angle;
+  float angle;
+  float heading;
+  float lateral_slip;
+  float longitudinal_slip;
+  float lateral_velocity;
+  float unknown_e0;
+  float lateral_force;
+  float unknown_e8;
+  float extension;
+  float compression[NUM_DEPTHS];
+  char unknown_104[0x3c];
+  float compression_length[NUM_DEPTHS];
+  unsigned char powered;
+--- unnamed\cr_ai.c ---
+  char data_0[0x100];
+  CAR_TYRE *tyre;
+  char data_104[0x2];
+  unsigned char surface;
+  char data_107[0x5];
+================ RACE_SETUP ================
+--- fr3\source\game\gf_extrn.c ---
+  char track_name[0x10];
+  int laps;
+  char unknown_14[0xc];
+  int number_of_players;
+--- fr3\source\game\gf_main.c ---
+  char track_name[0x10];
+  int laps;
+  char unknown_14[0xc];
+  int number_of_players;
+  char unknown_24[4];
+  int number_of_cars;
+  char unknown_2c[4];
+  int gameplay_type;
+  char unknown_34[0x10];
+  RACE_PARTICIPANT *participants;
+--- fr3\source\race\race.c ---
+  char track_name[TRACK_NAME_LENGTH];
+  int number_of_laps;
+  int number_of_obstacles;
+  int number_of_gates;
+  int number_of_bonuses;
+  int number_of_players;
+  int number_of_triggers;
+  int number_of_participants;
+  int data_2c;
+  int gameplay_type;
+  int difficulty_level;
+  RACE_BONUS *bonus_list;
+  RACE_OBSTACLE *obstacle_list;
+  RACE_TRIGGER *trigger_list;
+  RACE_PARTICIPANT *participant_list;
+--- fr3\source\ui\ui_scrns\ui_ropt.c ---
+  char unknown[0x30];
+  int game_type;
+--- include\gf_funcs.h ---
+  char track_name[TRACK_NAME_LENGTH];
+  int laps;
+  int data_14;
+  int data_18;
+  int data_1c;
+  int number_of_players;
+  int data_24;
+  int number_of_cars;
+  float data_2c;
+  int gameplay_type;
+  int data_34[4];
+  RACE_PARTICIPANT *participants;
+================ GEOMETRY_SLOT ================
+--- modules5\3d\pc\3dgeobuf.c ---
+  char unknown_0[0x70];
+  OBJECT_3D_DATABASE *database;
+  void *geometry;
+  void *object;
+  int data_7c;
+  int data_80;
+  char unknown_84[8];
+  int data_8c;
+  int data_90;
+  int data_94;
+--- modules5\3d\pc\3dr_ffp1.c ---
+  VIEWPOINT matrix;
+  VECTOR ambient;
+  VECTOR diffuse;
+  VECTOR light_direction;
+  OBJECT_3D_DATABASE *database;
+  OBJECT_3D_GEOMETRY *geometry;
+  void *object;
+  int data_7c;
+  int reflective;
+  float brightness;
+  float alpha;
+  struct GEOMETRY_SURFACE *surfaces;
+  OBJECT_3D_DATABASE *instance_database;
+  struct GEOMETRY_SLOT *succ;
+--- modules5\3d\pc\3dr_ffp2.c ---
+  VIEWPOINT matrix;
+  VECTOR ambient;
+  VECTOR diffuse;
+  VECTOR light_direction;
+  OBJECT_3D_DATABASE *database;
+  OBJECT_3D_GEOMETRY *geometry;
+  void *object;
+  int data_7c;
+  int reflective;
+  float brightness;
+  float alpha;
+  struct GEOMETRY_SURFACE *surfaces;
+  OBJECT_3D_DATABASE *instance_database;
+  struct GEOMETRY_SLOT *succ;
+--- modules5\3d\pc\3dr_vps1.c ---
+  VIEWPOINT matrix;
+  VECTOR ambient;
+  VECTOR diffuse;
+  VECTOR light_direction;
+  OBJECT_3D_DATABASE *database;
+  OBJECT_3D_GEOMETRY *geometry;
+  void *object;
+  int data_7c;
+  int reflective;
+  float brightness;
+  float alpha;
+  struct GEOMETRY_SURFACE *surfaces;
+  OBJECT_3D_DATABASE *instance_database;
+  struct GEOMETRY_SLOT *succ;
+--- modules5\3d\pc\3dr_vps2.c ---
+  VIEWPOINT matrix;
+  VECTOR ambient;
+  VECTOR diffuse;
+  VECTOR light_direction;
+  OBJECT_3D_DATABASE *database;
+  OBJECT_3D_GEOMETRY *geometry;
+  void *object;
+  int data_7c;
+  int reflective;
+  float brightness;
+  float alpha;
+  struct GEOMETRY_SURFACE *surfaces;
+  OBJECT_3D_DATABASE *instance_database;
+  struct GEOMETRY_SLOT *succ;
+================ CAR_PHYSICS ================
+--- fr3\source\controls\controls.c ---
+  signed char index;
+--- fr3\source\entity\people\driver\ai\ai_ig.c ---
+  char data_0[0x20];
+  int contacts;
+  float data_24;
+--- fr3\source\model\model.c ---
+  signed char index;
+  char unknown_1;
+  unsigned char active_flag;
+  char unknown_3[0x2];
+  unsigned char number_of_wheels;
+  char unknown_6[0x6];
+  ENTITY *en;
+  float mass;
+  char unknown_14[0x10];
+  AEROFOIL *aerofoils;
+  char unknown_28[0x4];
+  PHYSICS_STATE *state;
+  char unknown_30[0x4];
+  VECTOR *position;
+  VIEWPOINT *attitude;
+  char unknown_3c[0x30];
+  VECTOR centre_of_gravity;
+  char unknown_7c[0x20];
+  CAR_WHEEL_POINT *wheels;
+--- unnamed\cr_funcs.c ---
+  char data_0[0x2c];
+  CAR_PHYSICS_BODY *body;
+================ OBJECT_3D_ENTRY ================
+--- modules5\3d\3dobjvis.c ---
+  union
+  {
+  int id;
+  GEOMETRY_ID bits;
+  } geometry;
+  short shadow_geometry;
+  char unknown_6[0xb];
+  unsigned char number_of_sub_objects;
+  char unknown_12[5];
+  unsigned char unknown_17_0 : 7;
+  unsigned char use_last_sub_object : 1;
+  char unknown_18[0x30];
+  float radius;
+  char unknown_4c[0xc];
+  int *sub_objects;
+--- modules5\3d\pc\3dobjbuf.c ---
+  char unknown_0[0x48];
+  float radius;
+  float maximum_distance;
+--- modules5\track\trackqd.c ---
+  int geometry;
+--- modules5\track\trackscn.c ---
+  char data_0[0x48];
+  float radius;
+================ TEXTURE_PROJECTOR ================
+--- modules5\3d\pc\3dr_ffp1.c ---
+  VIEWPOINT vp;
+  VIEWPOINT projection;
+  char unknown_80[0x44];
+  TEXTURE *texture;
+  int additive;
+  int unknown_cc;
+  RGB_COLOUR colour;
+  struct TEXTURE_PROJECTOR *succ;
+--- modules5\3d\pc\3dr_ffp2.c ---
+  VIEWPOINT vp;
+  VIEWPOINT projection;
+  char unknown_80[0x44];
+  TEXTURE *texture;
+  int additive;
+  int unknown_cc;
+  RGB_COLOUR colour;
+  struct TEXTURE_PROJECTOR *succ;
+--- modules5\3d\pc\3dr_vps1.c ---
+  VIEWPOINT vp;
+  VIEWPOINT projection;
+  char unknown_80[0x44];
+  TEXTURE *texture;
+  int additive;
+  int unknown_cc;
+  RGB_COLOUR colour;
+  struct TEXTURE_PROJECTOR *succ;
+--- modules5\3d\pc\3dr_vps2.c ---
+  VIEWPOINT vp;
+  VIEWPOINT projection;
+  char unknown_80[0x44];
+  TEXTURE *texture;
+  int additive;
+  int unknown_cc;
+  RGB_COLOUR colour;
+  struct TEXTURE_PROJECTOR *succ;
+================ PHYSICS_CUBE ================
+--- fr3\source\appnet\appnet.c ---
+  char unknown_0[2];
+  unsigned char active;
+--- unnamed\ob_updt.c ---
+  signed char index;
+  char data_1[0x17];
+  float data_18;
+  char data_1c[0x14];
+  VECTOR *velocity;
+  VECTOR *position;
+  float *attitude;
+--- unnamed\physcube.c ---
+  signed char index;
+  char data_1[0xb];
+  ENTITY *obstacle;
+  char data_10[0x8];
+  float data_18;
+================ CAR_STATE ================
+--- fr3\source\controls\controls.c ---
+  char unknown_0[0x200];
+  int controller;
+  char unknown_204[0x94];
+  struct DATABASE_CONTROL_STRUCT *control;
+  char unknown_29c[0x80];
+--- fr3\source\entity\mobile\vehicle\car\car.c ---
+  char data_0[0x240];
+  float wheel_height[NUM_WHEELS];
+  float wheel_heading[NUM_WHEELS];
+  float wheel_camber[NUM_WHEELS];
+  float wheel_rpm[NUM_WHEELS];
+  float brake_temperature[NUM_WHEELS];
+  char data_290[0x50];
+  int backfire;
+  char data_2e4[0xc];
+  float turbo_sound_timer;
+  float data_2f4;
+  float exhaust_flash_timer;
+  char data_2fc[0x20];
+--- fr3\source\model\model.c ---
+  VECTOR slip_stream_wind;
+  char unknown_10[0x1e0];
+  signed char *player_index;
+  char unknown_1f4[0xc];
+  int controller;
+  char unknown_204[0x4];
+  int current_vertex;
+  int gear;
+  int skid_status[NUM_WHEELS];
+  char unknown_220[0x4];
+  float total_interpolant;
+  float offset;
+  float flywheel_rpm;
+  char unknown_230[0x4];
+  float speed;
+  char unknown_238[0x4];
+  float average_speed;
+  float wheel_height[NUM_WHEELS];
+  float wheel_heading[NUM_WHEELS];
+  float wheel_camber[NUM_WHEELS];
+  float wheel_rpm[NUM_WHEELS];
+  char unknown_280[0x10];
+  DATABASE_BODY *body;
+  DATABASE_SETUP *setup;
+  void *sound;
+  struct DATABASE_BRAKE_STRUCT *brake;
+  struct DATABASE_CONTROL_STRUCT *control;
+  DATABASE_ENGINE *engine;
+  DATABASE_GEARBOX *gearbox;
+  int unknown_2ac;
+  DATABASE_TYRE *tyres[3];
+  char unknown_2bc[0x4];
+  int unknown_2c0;
+  char unknown_2c4[0x1c];
+  int backfire;
+  int gear_changed;
+  char unknown_2e8[0x24];
+  unsigned char gameplay_modification_flags[7];
+  unsigned char gameplay_modification_overrides[7];
+  char unknown_31a[0x2];
+================ RACE_PARTICIPANT ================
+--- fr3\source\entity\mobile\vehicle\car\car.c ---
+  char car_name[64];
+  int machine_id;
+  int player_index;
+  int car_control_type;
+  int car_livery_type;
+  int team_index;
+  int competition_points;
+  int participant_index;
+  float interpolant;
+  float offset;
+  DATABASE_CAR *car_data;
+  struct PARTICIPANT_STRUCT *next;
+--- fr3\source\game\gf_main.c ---
+  char unknown_0[0x64];
+  PARTICIPANT_CAR *car;
+  struct RACE_PARTICIPANT_STRUCT *next;
+--- fr3\source\race\race.c ---
+  char car_name[PARTICIPANT_NAME_LENGTH];
+  int machine_id;
+  int player_index;
+  int car_control_type;
+  int car_livery_type;
+  int team_index;
+  int competition_points;
+  int participant_index;
+  float interpolant;
+  float offset;
+  DATABASE_CAR *car_data;
+  struct PARTICIPANT_STRUCT *next;
+================ GAMEFLOW ================
+--- fr3\source\game\gf_extrn.c ---
+  char unknown[0xc10];
+  int race_state;
+--- fr3\source\game\gf_main.c ---
+  RACE_SETUP race_setup;
+  RACE_SETUP next_race_setup;
+  char unknown_90[0x328];
+  char body_models[0x7d8];
+  int gameflow_type;
+  int previous_gameflow_type;
+  int ford_racing_type;
+  int data_b9c;
+  int current_stage;
+  char unknown_ba4[4];
+  int current_ui_module;
+  int previous_ui_modules[MAX_PREVIOUS_UI_MODULES];
+  int number_of_previous_ui_modules;
+  int new_render_set_type;
+  int render_set_type;
+  char unknown_c08[8];
+  int race_state;
+  char unknown_c14[0x24];
+  int events;
+  char unknown_c3c[0x68];
+--- include\gf_funcs.h ---
+  RACE_SETUP race_setup;
+  RACE_SETUP next_race_setup;
+  UI_DATA_OUTPUT_STRUCT ui_data_output;
+  char body_models[0x7d8];
+  int gameflow_type;
+  int previous_gameflow_type;
+  int ford_racing_type;
+  int controller_options_player_index;
+  int current_stage;
+  int last_ui_module_move_type;
+  int current_ui_module;
+  int previous_ui_modules[MAX_PREVIOUS_UI_MODULES];
+  int number_of_previous_ui_modules;
+  int new_render_set_type;
+  int stored_render_set_type;
+  int livery_id[NUM_GAMEFLOW_PLAYERS];
+  int race_state;
+  int current_theme_index;
+  char data_c18[0xc];
+  LINKED_LIST_ELEMENT *current_car_element[NUM_GAMEFLOW_PLAYERS];
+  LINKED_LIST_ELEMENT *current_mode_element;
+  LINKED_LIST_ELEMENT *current_track_element;
+  int current_competition_id;
+  int events[3];
+  RACE_RESULTS race_results;
+  void *rewards[2];
+  unsigned char data_c98_0 : 1;
+  unsigned char data_c98_1 : 1;
+  int data_c9c;
+  unsigned char data_ca0;
+================ SUB_OBJECT_DATA ================
+--- modules5\3d\3dconstr.c ---
+  object_3d_id_number geometry_id;
+  unsigned char number_of_sub_objects;
+  unsigned char number_of_named_sub_objects : 6;
+  unsigned char visible : 1;
+  unsigned char unknown_5_7 : 1;
+  unsigned char named : 1;
+  unsigned char unknown_6_1 : 7;
+  char unknown_7[5];
+  VECTOR3 position;
+  VECTOR3 scale;
+  int unknown_24;
+  struct SUB_OBJECT_DATA *sub_objects;
+--- modules5\3d\3dobjid.c ---
+  object_3d_id_number geometry_id;
+  unsigned char number_of_sub_objects;
+  char unknown_5[0x23];
+  struct SUB_OBJECT_DATA *sub_objects;
+--- unnamed\3ddraw.c ---
+  object_3d_id_number geometry_id;
+  unsigned char number_of_sub_objects;
+  unsigned char number_of_named_sub_objects : 6;
+  unsigned char visible : 1;
+  unsigned char unknown_5_7 : 1;
+  unsigned char named : 1;
+  unsigned char unknown_6_1 : 7;
+  unsigned char billboard : 1;
+  unsigned char unknown_7_1 : 7;
+  int unknown_8;
+  float x;
+  float y;
+  float z;
+  float heading;
+  float pitch;
+  float roll;
+  int unknown_24;
+  struct SUB_OBJECT_DATA *sub_objects;
+================ CAR_WHEEL_POINT ================
+--- fr3\source\entity\people\driver\ai\behave\bh_highl.c ---
+  char unknown_0[0x100];
+  CAR_WHEEL *wheel;
+  char unknown_104[0x8];
+--- fr3\source\model\model.c ---
+  VECTOR position[NUM_DEPTHS];
+  VECTOR offset;
+  int unknown_60;
+  int texture_index;
+  unsigned int texture_id;
+  char unknown_6c[0x8];
+  VECTOR previous_normal;
+  VECTOR previous_up;
+  VECTOR previous_world_position;
+  VECTOR world_position;
+  VECTOR normal;
+  VECTOR up_position;
+  VECTOR last_normal;
+  float height;
+  float previous_height;
+  float penetration;
+  float unknown_f0;
+  float unknown_f4;
+  void *terrain_cache;
+  unsigned char contact;
+  CAR_WHEEL *wheel;
+  char unknown_104;
+  unsigned char active;
+  unsigned char surface_type;
+  char unknown_107;
+  unsigned char traction_type;
+  char unknown_109[0x3];
+================ RIGID_BODY ================
+--- fr3\source\physics\phy_dbg.c ---
+  signed char id;
+  unsigned char type;
+  unsigned char active_flag;
+  char data_3;
+  unsigned char inertial_mass_type;
+  unsigned char number_of_collision_points;
+  unsigned char collided_count;
+  unsigned char next_free_force;
+  char *name;
+  ENTITY *en;
+  float mass;
+  float inverse_mass;
+  float energy;
+  float heading;
+  int collision_type;
+  float collision_dot_product;
+  float collision_type_range;
+  BODY_DATA *body_data;
+  VECTOR *velocity;
+  VECTOR *position;
+  MATRIX_4X4 *attitude;
+  VECTOR centre_of_gravity;
+  VECTOR delta_velocity_cm;
+  VECTOR physics_angular_damping;
+  VECTOR world_centre_of_gravity;
+  VECTOR body_data_scaling_vector;
+  VECTOR world_angular_velocity_zero_depth;
+  COLLISION_POINT *collision_points;
+  float x_min;
+  float y_min;
+  float z_min;
+  float x_max;
+  float y_max;
+  float z_max;
+  float physics_linear_damping;
+--- unnamed\mo_updt.c ---
+  char unknown_0[2];
+  unsigned char data_2;
+  char unknown_3[9];
+  ENTITY *en;
+================ TEXTURE_LIST ================
+--- modules5\3d\pc\3dobjtex.c ---
+  int unknown_0;
+  int number_of_textures;
+  char unknown_8[0xc];
+  TEXTURE **textures;
+--- modules5\graphics\textlist.c ---
+  int unknown_0;
+  int number_of_textures;
+  int number_of_palettes;
+  int maximum_number_of_textures;
+  int maximum_number_of_palettes;
+  TEXTURE **textures;
+  void **palettes;
+================ UI_CAR_DATA ================
+--- unnamed\ui_carob.c ---
+  unsigned char id;
+  char unknown_1[0x193];
+  char *name;
+--- unnamed\uigraphc.c ---
+  unsigned char id;
+  unsigned char unknown_1;
+  unsigned char number_of_liveries;
+  char unknown_3[0x4d];
+  char livery_names[NUMBER_OF_CAR_LIVERIES][0x14];
+================ OBJECT_3D_SUB_INSTANCE ================
+--- fr3\source\entity\mobile\vehicle\car\car.c ---
+  void *parent;
+  char *sub_objects;
+  unsigned int visible : 1;
+  unsigned int data_8_1 : 3;
+  unsigned int data_8_4 : 1;
+  unsigned int data_8_5 : 27;
+  int data_c;
+  float x;
+  float y;
+  float z;
+  int data_1c;
+  float heading;
+  float pitch;
+  float roll;
+  float data_2c;
+--- fr3\source\ui\ui_scrns\ui_car.c ---
+  int unknown_0;
+  int unknown_4;
+  unsigned int visible : 1;
+  unsigned int unknown_8_1 : 31;
+  int unknown_c[8];
+  float unknown_2c;
+--- modules5\3d\3dconstr.c ---
+  void *parent;
+  void *sub_objects;
+  unsigned int visible : 1;
+  unsigned int unknown_8_1 : 3;
+  unsigned int unknown_8_4 : 1;
+  unsigned int unknown_8_5 : 27;
+  int unknown_c;
+  VECTOR position;
+  VECTOR scale;
+--- modules5\3d\3dsubobj.c ---
+  struct OBJECT_3D_SUB_INSTANCE *parent;
+  char *sub_objects;
+  int unknown_8[10];
+--- unnamed\3ddraw.c ---
+  void *parent;
+  char *sub_objects;
+  unsigned int visible : 1;
+  unsigned int unknown_8_1 : 3;
+  unsigned int billboard : 1;
+  unsigned int unknown_8_5 : 27;
+  int unknown_c;
+  VECTOR position;
+  float heading;
+  float pitch;
+  float roll;
+  float unknown_2c;
+--- unnamed\ghost.c ---
+  void *parent;
+  char *sub_objects;
+  unsigned int visible : 1;
+  unsigned int data_8_1 : 31;
+  int data_c;
+  float x;
+  float y;
+  float z;
+  int data_1c;
+  float heading;
+  float pitch;
+  float roll;
+  float data_2c;
+--- unnamed\ui_carob.c ---
+  int unknown_0;
+  int unknown_4;
+  unsigned int visible : 1;
+  unsigned int unknown_8_1 : 31;
+  int unknown_c[8];
+  float unknown_2c;

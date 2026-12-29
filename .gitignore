@@ -1,0 +1,32 @@
+# Retail / copyrighted game data & raw disassembly (strictly read-only & excluded)
+retail_ro/
+docs/disasm/
+*.zip
+*.iso
+*.cab
+*.hdr
+*.exe
+*.dll
+*.keys
+prod.keys
+title.keys
+
+# Upstream clean clone (kept clean for git pull)
+upstream/
+
+# Build & packaging outputs
+build/
+build-*/
+out/
+__pycache__/
+*.pyc
+*.nro
+*.nso
+*.nsp
+*.elf
+*.nacp
+*.npdm
+*.dksh
+*.o
+*.a
+*.d
