@@ -2450,15 +2450,60 @@ static void CompositePillarboxAndOverlay(DkCmdBuf cb) {
     float u1 = static_cast<float>(ow) / static_cast<float>(g_dk.width);
     float v1 = static_cast<float>(oh) / static_cast<float>(g_dk.height);
     float x0 = dx, y0 = dy, x1 = dx + static_cast<float>(ow), y1 = dy + static_cast<float>(oh);
+    float br = 1.0f;
+    float pass_mode = 2.0f; /* tex-only */
+    bool pass_blend = true;
+    if (is_menu == 2 && fr3_overlay_is_boot_splash_active(&br)) {
+        pass_mode = 1.0f; /* tex * v_color for smooth hardware fade-in/out */
+        pass_blend = false;
+    }
     const Ui2DVert quad[6] = {
-        { x0, y0, 0.f, 1.f,  1.f, 1.f, 1.f, 1.f,  0.f, 0.f },
-        { x1, y0, 0.f, 1.f,  1.f, 1.f, 1.f, 1.f,  u1,  0.f },
-        { x1, y1, 0.f, 1.f,  1.f, 1.f, 1.f, 1.f,  u1,  v1  },
-        { x0, y0, 0.f, 1.f,  1.f, 1.f, 1.f, 1.f,  0.f, 0.f },
-        { x1, y1, 0.f, 1.f,  1.f, 1.f, 1.f, 1.f,  u1,  v1  },
-        { x0, y1, 0.f, 1.f,  1.f, 1.f, 1.f, 1.f,  0.f, v1  },
+        { x0, y0, 0.f, 1.f,  br, br, br, 1.f,  0.f, 0.f },
+        { x1, y0, 0.f, 1.f,  br, br, br, 1.f,  u1,  0.f },
+        { x1, y1, 0.f, 1.f,  br, br, br, 1.f,  u1,  v1  },
+        { x0, y0, 0.f, 1.f,  br, br, br, 1.f,  0.f, 0.f },
+        { x1, y1, 0.f, 1.f,  br, br, br, 1.f,  u1,  v1  },
+        { x0, y1, 0.f, 1.f,  br, br, br, 1.f,  0.f, v1  },
     };
-    EmitUi2DPass(cb, quad, 6u, g_dk.overlay_desc_slots[slot], 2.0f /*tex-only*/, true);
+    EmitUi2DPass(cb, quad, 6u, g_dk.overlay_desc_slots[slot], pass_mode, pass_blend);
+}
+
+void fr3_deko_play_boot_splash_3s(void) {
+    if (!g_dk.initialized || !g_dk.overlay_ready) return;
+    extern int fr3_switch_is_quitting(void);
+    extern int fr3_win32_is_quitting(void);
+
+    fr3_switch_log("[SPLASH] Showing 3.0s opening dedication splash: 由 ArakiW 敬献");
+    const uint64_t t_start = armGetSystemTick();
+    constexpr double kTotalMs = 3000.0;
+    constexpr double kFadeMs  = 400.0;
+    for (;;) {
+        if (fr3_switch_is_quitting() || fr3_win32_is_quitting()) break;
+        const double elapsed_ms = static_cast<double>(armTicksToNs(armGetSystemTick() - t_start)) * 1e-6;
+        if (elapsed_ms >= kTotalMs) break;
+        float br = 1.0f;
+        if (elapsed_ms < kFadeMs) {
+            br = static_cast<float>(elapsed_ms / kFadeMs);
+        } else if (elapsed_ms > kTotalMs - kFadeMs) {
+            br = static_cast<float>((kTotalMs - elapsed_ms) / kFadeMs);
+        }
+        fr3_overlay_set_boot_splash(1, br);
+        fr3_deko_present();
+    }
+    fr3_overlay_set_boot_splash(0, 1.0f);
+    // Present 1 clean black frame before handing off to Title screen
+    if (!fr3_switch_is_quitting() && !fr3_win32_is_quitting()) {
+        EnsureFrameOpen();
+        if (g_dk.frame_open) {
+            DkCmdBuf cb = CurrentCmdBuf();
+            DkImageView cv{};
+            dkImageViewDefaults(&cv, &g_dk.backbuffer_wrapper.image);
+            const DkImageView *cvs[] = {&cv};
+            dkCmdBufBindRenderTargets(cb, cvs, 1, nullptr);
+            dkCmdBufClearColorFloat(cb, 0, DkColorMask_RGBA, 0.0f, 0.0f, 0.0f, 1.0f);
+        }
+        fr3_deko_present();
+    }
 }
 
 void fr3_deko_present(void) {

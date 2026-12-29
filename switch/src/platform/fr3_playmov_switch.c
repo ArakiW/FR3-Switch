@@ -5,6 +5,9 @@
 #include <stdint.h>
 
 extern void fr3_switch_log(const char *fmt, ...);
+extern void fr3_deko_play_boot_splash_3s(void);
+
+static int s_boot_splash_shown = 0;
 
 typedef struct
 {
@@ -24,6 +27,11 @@ void func_426210(void)
 
 int func_4262a0(char *filename, int loop)
 {
+	if (!s_boot_splash_shown)
+	{
+		s_boot_splash_shown = 1;
+		fr3_deko_play_boot_splash_3s();
+	}
 	fr3_switch_log("[MOVIE] Skipping Windows WMV/AVI stream '%s' (loop=%d)",
 		filename ? filename : "(null)", loop);
 	return 0;

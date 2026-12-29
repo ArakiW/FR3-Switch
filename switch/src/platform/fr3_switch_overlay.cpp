@@ -201,6 +201,9 @@ struct OverlayState {
     uint32_t rendered_rev = 0;
     bool rendered_menu = false;
     bool rendered_toast = false;
+    bool rendered_splash = false;
+    bool boot_splash_active = false;
+    float boot_splash_brightness = 1.0f;
     uint32_t output_gen = 0;
 
     std::unordered_map<uint64_t, CachedGlyph> glyphs;
@@ -950,21 +953,143 @@ void fr3_overlay_update_telemetry(float fps, float frame_ms, uint32_t draws) {
     rmutexUnlock(&g_ov.lock);
 }
 
+void RasterizeBootSplashLocked() {
+    constexpr uint32_t W = 1280u;
+    constexpr uint32_t H = 720u;
+    g_ov.active_w = W;
+    g_ov.active_h = H;
+    g_ov.canvas.resize(size_t(W) * H);
+    uint32_t *buf = g_ov.canvas.data();
+
+    // Deep Ford Motorsport midnight-blue gradient + soft center radial glow
+    for (uint32_t y = 0; y < H; ++y) {
+        const float fy = static_cast<float>(y) / static_cast<float>(H);
+        const float dy = (fy - 0.48f) * 2.1f;
+        const float dy2 = dy * dy;
+        uint32_t *row = buf + size_t(y) * W;
+        for (uint32_t x = 0; x < W; ++x) {
+            const float fx = static_cast<float>(x) / static_cast<float>(W);
+            const float dx = (fx - 0.50f) * 2.2f;
+            const float glow = std::exp(-(dx * dx + dy2) * 1.9f);
+            const float r = std::min(255.0f, 6.0f  + 10.0f * (1.0f - fy) + 18.0f * glow);
+            const float g = std::min(255.0f, 12.0f + 18.0f * (1.0f - fy) + 52.0f * glow);
+            const float b = std::min(255.0f, 24.0f + 36.0f * (1.0f - fy) + 104.0f * glow);
+            row[x] = PackRgba(static_cast<uint8_t>(r), static_cast<uint8_t>(g),
+                              static_cast<uint8_t>(b), 255u);
+        }
+    }
+
+    // Subtle telemetry grid lines
+    const uint32_t grid_c = PackRgba(72, 136, 204, 18);
+    for (int gx = 0; gx < static_cast<int>(W); gx += 64) {
+        FillRect(buf, W, H, gx, 0, 1, static_cast<int>(H), grid_c);
+    }
+    for (int gy = 0; gy < static_cast<int>(H); gy += 64) {
+        FillRect(buf, W, H, 0, gy, static_cast<int>(W), 1, grid_c);
+    }
+
+    // Top & bottom motorsport accent bars
+    FillRect(buf, W, H, 0, 0, static_cast<int>(W), 5, C_FordBlue());
+    FillRect(buf, W, H, 0, static_cast<int>(H) - 5, static_cast<int>(W), 5, C_FordCyan());
+
+    // Top badge pill
+    const char *badge = "NINTENDO SWITCH 原生移植版  ·  FR3-SWITCH v0.3.0";
+    const int badge_px = 19;
+    const int badge_w = MeasureText(badge, badge_px);
+    const int pill_w = badge_w + 56;
+    const int pill_x = (static_cast<int>(W) - pill_w) / 2;
+    const int pill_y = 198;
+    FillRect(buf, W, H, pill_x, pill_y, pill_w, 38, PackRgba(10, 76, 152, 220));
+    StrokeRect(buf, W, H, pill_x, pill_y, pill_w, 38, C_FordCyan());
+    DrawText(buf, W, H, pill_x + 28, pill_y + 26, badge, badge_px, PackRgba(226, 246, 255, 255));
+
+    // Hero dedication line: "由 ArakiW 敬献"
+    const char *hero = "由 ArakiW 敬献";
+    const int hero_px = 68;
+    const int hero_w = MeasureText(hero, hero_px);
+    const int hero_x = (static_cast<int>(W) - hero_w) / 2;
+    const int hero_y = 358;
+    DrawText(buf, W, H, hero_x + 3, hero_y + 4, hero, hero_px, PackRgba(0, 8, 20, 185));
+    DrawText(buf, W, H, hero_x, hero_y, hero, hero_px, PackRgba(248, 252, 255, 255));
+
+    // Luminous center divider line
+    FillRect(buf, W, H, (static_cast<int>(W) - 360) / 2, 396, 360, 3, C_FordCyan());
+    FillRect(buf, W, H, (static_cast<int>(W) - 120) / 2, 395, 120, 5, C_FordBlue());
+
+    // Subtitle
+    const char *sub = "《福特赛车 3》Nintendo Switch 汉化加强版";
+    const int sub_px = 26;
+    const int sub_w = MeasureText(sub, sub_px);
+    DrawText(buf, W, H, (static_cast<int>(W) - sub_w) / 2, 448, sub, sub_px, PackRgba(136, 222, 250, 255));
+
+    // Subtle footer
+    const char *foot = "Ford Racing 3  ·  原生 libdeko3d 60 FPS  ·  16:9 真宽屏 Hor+  ·  双存档热切换";
+    const int foot_px = 17;
+    const int foot_w = MeasureText(foot, foot_px);
+    DrawText(buf, W, H, (static_cast<int>(W) - foot_w) / 2, 656, foot, foot_px, PackRgba(148, 174, 206, 225));
+}
+
+void fr3_overlay_set_boot_splash(int active, float brightness) {
+    EnsureLock();
+    rmutexLock(&g_ov.lock);
+    const bool new_active = (active != 0);
+    if (new_active != g_ov.boot_splash_active) {
+        g_ov.boot_splash_active = new_active;
+        g_ov.revision++;
+    }
+    if (brightness < 0.0f) brightness = 0.0f;
+    if (brightness > 1.0f) brightness = 1.0f;
+    g_ov.boot_splash_brightness = brightness;
+    rmutexUnlock(&g_ov.lock);
+}
+
+int fr3_overlay_is_boot_splash_active(float *out_brightness) {
+    EnsureLock();
+    rmutexLock(&g_ov.lock);
+    int act = g_ov.boot_splash_active ? 1 : 0;
+    if (out_brightness) *out_brightness = g_ov.boot_splash_brightness;
+    rmutexUnlock(&g_ov.lock);
+    return act;
+}
+
 const uint8_t *fr3_overlay_prepare_rgba(uint32_t *out_w, uint32_t *out_h,
                                         float *out_dst_x, float *out_dst_y,
                                         uint32_t *out_gen, int *out_is_menu) {
     EnsureLock();
     rmutexLock(&g_ov.lock);
+    const bool splash = g_ov.boot_splash_active;
+    if (splash) {
+        if (g_ov.output_gen == 0u || !g_ov.rendered_splash) {
+            RasterizeBootSplashLocked();
+            g_ov.rendered_rev = g_ov.revision;
+            g_ov.rendered_splash = true;
+            g_ov.rendered_menu = false;
+            g_ov.rendered_toast = false;
+            g_ov.output_gen++;
+        }
+        if (out_w) *out_w = g_ov.active_w;
+        if (out_h) *out_h = g_ov.active_h;
+        if (out_dst_x) *out_dst_x = 0.0f;
+        if (out_dst_y) *out_dst_y = 0.0f;
+        if (out_gen) *out_gen = g_ov.output_gen;
+        if (out_is_menu) *out_is_menu = 2;
+        const uint8_t *ptr = reinterpret_cast<const uint8_t *>(g_ov.canvas.data());
+        rmutexUnlock(&g_ov.lock);
+        return ptr;
+    }
+
     const bool menu = (g_ov.menu_open.load(std::memory_order_acquire) != 0);
     const bool hud  = (g_fr3_cfg.show_hud_pill != 0);
     const bool has_toast = (!g_ov.toast_text.empty() && NowMs() < g_ov.toast_expire_ms);
 
     if (!menu && !hud && !has_toast) {
+        g_ov.rendered_splash = false;
         rmutexUnlock(&g_ov.lock);
         return nullptr;
     }
 
     const bool dirty = (g_ov.output_gen == 0u) ||
+                       g_ov.rendered_splash ||
                        (g_ov.revision != g_ov.rendered_rev) ||
                        (menu != g_ov.rendered_menu) ||
                        (has_toast != g_ov.rendered_toast);
@@ -974,6 +1099,7 @@ const uint8_t *fr3_overlay_prepare_rgba(uint32_t *out_w, uint32_t *out_h,
         g_ov.rendered_rev = g_ov.revision;
         g_ov.rendered_menu = menu;
         g_ov.rendered_toast = has_toast;
+        g_ov.rendered_splash = false;
         g_ov.output_gen++;
     }
 

@@ -89,6 +89,7 @@ typedef struct FR3_D3D_GLOBAL_BLOCK {
 int  fr3_deko_init(int width, int height);
 void fr3_deko_shutdown(void);
 void fr3_deko_present(void);
+void fr3_deko_play_boot_splash_3s(void);
 void *fr3_deko_get_d3d_object(void);
 void *fr3_deko_get_d3d_device(void);
 void *fr3_deko_get_backbuffer_surface(void);

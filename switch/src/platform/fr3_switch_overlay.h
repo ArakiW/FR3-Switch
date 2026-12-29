@@ -29,6 +29,10 @@ const uint8_t *fr3_overlay_prepare_rgba(uint32_t *out_w, uint32_t *out_h,
                                         float *out_dst_x, float *out_dst_y,
                                         uint32_t *out_gen, int *out_is_menu);
 
+/* Control the 3-second boot dedication splash screen ("由 ArakiW 敬献"). */
+void fr3_overlay_set_boot_splash(int active, float brightness);
+int  fr3_overlay_is_boot_splash_active(float *out_brightness);
+
 #ifdef __cplusplus
 }
 #endif
